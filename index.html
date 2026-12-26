@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Lamp Login</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="container" id="container">
+
+        <!-- Background particles -->
+        <div class="particles" id="particles"></div>
+
+        <!-- LEFT SIDE: LAMP -->
+        <section class="lamp-section">
+
+            <div class="lamp-area">
+
+                <!-- Spotlight -->
+                <div class="light-beam"></div>
+
+                <!-- Lamp -->
+                <div class="lamp">
+
+                    <div class="lamp-top"></div>
+
+                    <div class="lamp-shade">
+                        <div class="bulb"></div>
+                    </div>
+
+                    <div class="lamp-stand"></div>
+
+                    <div class="lamp-base"></div>
+
+                    <!-- Pull cord -->
+                    <div class="cord" id="cord">
+                        <div class="cord-string"></div>
+                        <button
+                            class="cord-handle"
+                            id="cordHandle"
+                            aria-label="Toggle lamp"
+                            title="Pull to toggle lamp">
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="lamp-instruction" id="lampInstruction">
+                    Pull the cord to turn on the light
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE: LOGIN FORM -->
+        <section class="login-section">
+
+            <div class="login-card">
+
+                <!-- Tabs -->
+                <div class="tabs">
+
+                    <button class="tab" id="signinTab">
+                        Sign In
+                    </button>
+
+                    <button class="tab active" id="signupTab">
+                        Create Account
+                    </button>
+
+                </div>
+
+
+                <!-- Form heading -->
+                <div class="form-heading">
+                    <h2 id="formTitle">Create Account</h2>
+
+                    <p id="formSubtitle">
+                        Join us and start your journey today
+                    </p>
+                </div>
+
+
+                <!-- Login Form -->
+                <form id="authForm">
+
+                    <!-- Name -->
+                    <div class="input-group" id="nameGroup">
+
+                        <span class="input-icon">👤</span>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Full Name"
+                            autocomplete="name"
+                        >
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="input-group">
+
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Email Address"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="input-group">
+
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="eye-button"
+                            id="togglePassword"
+                            aria-label="Show password">
+                            ◉
+                        </button>
+
+                    </div>
+
+
+                    <!-- Remember / Forgot -->
+                    <div class="form-options">
+
+                        <label class="remember">
+                            <input type="checkbox" id="remember">
+                            <span>Remember me</span>
+                        </label>
+
+                        <a href="#" id="forgotPassword">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- Submit -->
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Get Started
+                    </button>
+
+                </form>
+
+
+                <div class="divider">
+                    <span>OR CONTINUE WITH</span>
+                </div>
+
+
+                <!-- Social Login -->
+                <div class="social-buttons">
+
+                    <button type="button" class="social-btn" id="googleBtn">
+                        <span class="google-icon">G</span>
+                        Google
+                    </button>
+
+                    <button type="button" class="social-btn" id="githubBtn">
+                        <span>◈</span>
+                        GitHub
+                    </button>
+
+                </div>
+
+
+                <p class="bottom-text" id="bottomText">
+                    Already have an account?
+                    <a href="#" id="switchLink">Sign In</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

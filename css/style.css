@@ -1,0 +1,657 @@
+
+/* =================================
+   1. GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --glow: #d000ff;
+    --glow-rgb: 208, 0, 255;
+    --background: #080b12;
+    --text: #ffffff;
+    --muted: #858b9a;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    transition: background 0.5s ease;
+}
+
+body[data-theme="cyan"] {
+    --glow: #00e5ff;
+    --glow-rgb: 0, 229, 255;
+}
+
+body[data-theme="gold"] {
+    --glow: #ffd43b;
+    --glow-rgb: 255, 212, 59;
+}
+
+button, input {
+    font: inherit;
+}
+
+
+/* =================================
+   2. MAIN LAYOUT
+================================= */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 35px;
+    padding: 40px 7%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 25% 50%,
+            rgba(var(--glow-rgb), 0.08),
+            transparent 55%
+        );
+    transition: background 0.5s;
+}
+
+.lamp-section,
+.login-section {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+
+/* =================================
+   3. LAMP AREA
+================================= */
+
+.lamp-area {
+    width: 100%;
+    max-width: 500px;
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+}
+
+.lamp {
+    width: 180px;
+    height: 330px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 3;
+}
+
+
+/* Lamp top */
+
+.lamp-top {
+    width: 12px;
+    height: 9px;
+    background: var(--glow);
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    box-shadow: 0 0 12px var(--glow);
+}
+
+
+/* Lamp shade */
+
+.lamp-shade {
+    width: 100px;
+    height: 48px;
+    position: absolute;
+    top: 12px;
+    background: linear-gradient(
+        145deg,
+        #303344,
+        #080a13 75%
+    );
+    border-radius: 55px 55px 15px 15px;
+    border-bottom: 5px solid #25293a;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    box-shadow: 0 0 18px rgba(var(--glow-rgb), 0.2);
+}
+
+.bulb {
+    width: 35px;
+    height: 9px;
+    background: var(--glow);
+    border-radius: 50%;
+    margin-bottom: -1px;
+    opacity: 0.15;
+    transition: 0.5s;
+}
+
+
+/* Lamp stand */
+
+.lamp-stand {
+    width: 5px;
+    height: 245px;
+    background: linear-gradient(
+        to right,
+        #111522,
+        #555a67,
+        #10131d
+    );
+    position: absolute;
+    top: 55px;
+    border-radius: 5px;
+}
+
+
+/* Lamp base */
+
+.lamp-base {
+    width: 72px;
+    height: 13px;
+    background: linear-gradient(
+        to bottom,
+        #303544,
+        #080b12
+    );
+    border-radius: 50%;
+    position: absolute;
+    bottom: 12px;
+    box-shadow: 0 5px 10px #000;
+}
+
+
+/* =================================
+   4. PULL CORD
+================================= */
+
+.cord {
+    position: absolute;
+    top: 55px;
+    right: 11px;
+    width: 20px;
+    height: 100px;
+    z-index: 6;
+}
+
+.cord-string {
+    height: 97px;
+    width: 2px;
+    background: #b8a66a;
+    margin: auto;
+}
+
+.cord-handle {
+    position: absolute;
+    bottom: 0;
+    left: -4px;
+    width: 10px;
+    height: 17px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(
+        90deg,
+        #a78b39,
+        #ffe17a,
+        #94732b
+    );
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.cord-handle:hover {
+    transform: translateY(5px);
+}
+
+.cord-handle:active {
+    transform: translateY(9px);
+}
+
+
+/* =================================
+   5. LIGHT BEAM
+================================= */
+
+.light-beam {
+    position: absolute;
+    top: 115px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 390px;
+    height: 330px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(var(--glow-rgb), 0.65),
+        rgba(var(--glow-rgb), 0.16) 75%,
+        transparent
+    );
+
+    clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+    filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 1;
+}
+
+.lamp-instruction {
+    position: absolute;
+    bottom: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+
+/* =================================
+   6. LAMP ON / OFF
+================================= */
+
+body.lamp-on .light-beam {
+    opacity: 1;
+    animation: beamGlow 3s infinite alternate;
+}
+
+body.lamp-on .bulb {
+    opacity: 1;
+    box-shadow:
+        0 0 10px var(--glow),
+        0 0 25px var(--glow),
+        0 0 55px var(--glow);
+}
+
+body.lamp-on .lamp-shade {
+    box-shadow:
+        0 0 20px var(--glow),
+        0 0 45px rgba(var(--glow-rgb), 0.4);
+}
+
+body.lamp-on .lamp-area {
+    filter: drop-shadow(0 0 25px rgba(var(--glow-rgb), 0.15));
+}
+
+@keyframes beamGlow {
+    from {
+        filter: blur(8px);
+    }
+
+    to {
+        filter: blur(17px);
+    }
+}
+
+
+/* =================================
+   7. LOGIN CARD
+================================= */
+
+.login-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 28px;
+    background: rgba(10, 14, 24, 0.88);
+    border: 1px solid #242b3a;
+    border-radius: 18px;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--glow),
+        transparent
+    );
+    box-shadow: 0 0 15px var(--glow);
+}
+
+
+/* =================================
+   8. TABS
+================================= */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    background: #111725;
+    border-radius: 9px;
+}
+
+.tab {
+    flex: 1;
+    padding: 11px;
+    color: #9298a6;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.tab.active {
+    background: #252d3c;
+    color: white;
+}
+
+
+/* =================================
+   9. FORM HEADING
+================================= */
+
+.form-heading {
+    text-align: center;
+    margin: 27px 0;
+}
+
+.form-heading h2 {
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.form-heading p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* =================================
+   10. INPUT FIELDS
+================================= */
+
+.input-group {
+    height: 49px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #111725;
+    border: 1px solid #222a39;
+    border-radius: 9px;
+    padding: 0 13px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.input-group:focus-within {
+    border-color: var(--glow);
+    box-shadow: 0 0 12px rgba(var(--glow-rgb), 0.15);
+}
+
+.input-icon {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.input-group input {
+    width: 100%;
+    height: 100%;
+    color: white;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+.input-group input::placeholder {
+    color: #737b8a;
+}
+
+.eye-button {
+    background: none;
+    border: none;
+    color: #9ba3b2;
+    cursor: pointer;
+}
+
+
+/* =================================
+   11. FORM OPTIONS
+================================= */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 11px;
+}
+
+.remember {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    color: #a5adbb;
+    cursor: pointer;
+}
+
+.remember input {
+    accent-color: var(--glow);
+}
+
+.form-options a,
+.bottom-text a {
+    color: var(--glow);
+    text-decoration: none;
+}
+
+
+/* =================================
+   12. SUBMIT BUTTON
+================================= */
+
+.submit-btn {
+    width: 100%;
+    height: 47px;
+    border: none;
+    border-radius: 9px;
+    background: var(--glow);
+    color: #080b12;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 18px rgba(var(--glow-rgb), 0.25);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(var(--glow-rgb), 0.5);
+}
+
+
+/* =================================
+   13. DIVIDER
+================================= */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: #747c8c;
+    font-size: 10px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #293141;
+}
+
+
+/* =================================
+   14. SOCIAL BUTTONS
+================================= */
+
+.social-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-btn {
+    flex: 1;
+    height: 42px;
+    border: 1px solid #293141;
+    border-radius: 8px;
+    background: #131a27;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    border-color: var(--glow);
+    background: #1b2433;
+}
+
+.google-icon {
+    color: #4285f4;
+    font-weight: bold;
+    font-size: 16px;
+    margin-right: 6px;
+}
+
+
+/* =================================
+   15. BOTTOM TEXT
+================================= */
+
+.bottom-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #8e96a5;
+    font-size: 12px;
+}
+
+
+/* =================================
+   16. PARTICLES
+================================= */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    width: 4px;
+    height: 4px;
+    position: absolute;
+    border-radius: 50%;
+    background: var(--glow);
+    opacity: 0.4;
+    box-shadow: 0 0 10px var(--glow);
+    animation: float 5s infinite ease-in-out alternate;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0);
+        opacity: 0.1;
+    }
+
+    to {
+        transform: translateY(-35px);
+        opacity: 0.7;
+    }
+}
+
+
+/* =================================
+   17. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 850px) {
+
+    .container {
+        flex-direction: column;
+        padding: 35px 20px;
+        gap: 20px;
+    }
+
+    .lamp-section,
+    .login-section {
+        width: 100%;
+    }
+
+    .lamp-area {
+        height: 360px;
+        transform: scale(0.85);
+        margin-bottom: -30px;
+    }
+
+    .light-beam {
+        height: 270px;
+    }
+
+    .login-card {
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .lamp-area {
+        height: 320px;
+        transform: scale(0.75);
+        margin-bottom: -55px;
+    }
+
+    .login-card {
+        padding: 22px 18px;
+    }
+
+    .form-heading h2 {
+        font-size: 22px;
+    }
+
+    .social-buttons {
+        gap: 8px;
+    }
+}
+
+
+/* =================================
+   18. HIDDEN ELEMENT
+================================= */
+
+.hidden {
+    display: none !important;
+}
